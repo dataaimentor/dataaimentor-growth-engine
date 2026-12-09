@@ -74,3 +74,10 @@ The first baseline was informed by account analytics reviewed on 9 Dec 2026. The
 ## Security
 
 See SECURITY.md. Secrets belong in GitHub Actions Secrets, never in source code, commits, issues, or chat.
+
+
+## Dashboard
+
+A lightweight static dashboard is available at `docs/index.html`. To publish it with GitHub Pages, open repository Settings → Pages, select **Deploy from a branch**, choose `main` and `/docs`, then save. The dashboard reads `data/analytics/posts.json` directly; it does not need a separate database or API key.
+
+The current normalized import contains 37 recent posts (32 Reels and 5 carousels) from the connected Windsor.ai Instagram account. It is a dated snapshot, not a continuously refreshed feed. The weekly workflow analyzes the committed dataset; automatic Windsor refresh requires a separately configured credentialed ingestion service.
