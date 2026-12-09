@@ -1,0 +1,70 @@
+name: Growth Control Center
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Plan only, produce approved Reel buffer, or generate preview content"
+        required: true
+        type: choice
+        options:
+          - plan
+          - guides_produce
+          - platform_preview
+        default: plan
+      topic:
+        description: "Optional topic for preview generation"
+        required: false
+        type: string
+        default: ""
+      pillar:
+        description: "Content pillar for preview generation"
+        required: true
+        type: choice
+        options:
+          - Data Engineering
+          - AI Engineering
+        default: Data Engineering
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growth-control-center
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Generate growth report and operations plan
+        run: |
+          growth-engine analyze --input data/analytics/posts.json --out reports
+          growth-engine orchestrate --input data/analytics/posts.json --action plan --out reports
+      - name: Dispatch selected safe production workflow
+        if: inputs.action != 'plan'
+        env:
+          CROSS_REPO_GITHUB_TOKEN: ${{ secrets.CROSS_REPO_GITHUB_TOKEN }}
+          TOPIC: ${{ inputs.topic }}
+          PILLAR: ${{ inputs.pillar }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          set -euo pipefail
+          if [ "$ACTION" = "guides_produce" ]; then
+            growth-engine orchestrate --action guides_produce --out reports
+          elif [ "$ACTION" = "platform_preview" ]; then
+            growth-engine orchestrate --action platform_preview --topic "$TOPIC" --pillar "$PILLAR" --out reports
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-control-run
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
