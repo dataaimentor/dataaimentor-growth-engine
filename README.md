@@ -20,8 +20,10 @@ This repository is an orchestration and intelligence layer. It does **not** dupl
 - Normalized post-metrics contract for importing Meta/Windsor exports.
 - Deterministic analytics: retention, engagement, saves/shares, outlier detection and content comparisons.
 - Recommendation engine that produces testable hypotheses, not unsupported claims about the Instagram algorithm.
+- Recommendation-only operations plan.
+- Allow-listed cross-repository workflow dispatch for production-buffer generation and preview-only content.
+- GitHub Actions CI and manual Growth Control Center.
 - Weekly report and machine-readable JSON output.
-- GitHub Actions CI and scheduled reporting.
 - Dashboard-ready reports/latest.json artifact.
 - Publishing safety: no live publishing in this repository.
 
@@ -34,6 +36,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 python -m growth_engine.cli analyze --input examples/sample_metrics.json --out reports
+growth-engine orchestrate --action plan
 pytest
 ```
 
@@ -41,7 +44,7 @@ pytest
 
 Import normalized post-level records to data/analytics/posts.json. See schemas/post_metrics.schema.json and examples/sample_metrics.json.
 
-Supported fields include post ID, permalink, publish timestamp, format, topic, views, reach, likes, comments, saves, shares, average watch time (seconds), video duration (seconds), and skip rate (0–1 or 0–100). Missing metrics remain null; the engine does not invent values.
+Supported fields include post ID, permalink, publish timestamp, format, topic, reach, likes, comments, saves, shares, average watch time (seconds), video duration (seconds), and skip rate (0–100). Missing metrics remain absent; the engine does not invent values.
 
 Windsor.ai or Meta exports should be mapped into this contract before analysis. Do not commit access tokens, personal data, or raw audience-level exports.
 
@@ -49,9 +52,16 @@ Windsor.ai or Meta exports should be mapped into this contract before analysis. 
 
 - CI runs tests on pushes and pull requests.
 - Weekly Growth Review runs every Monday at 03:30 UTC (09:00 IST) and uploads the report as an artifact.
-- Manual workflow dispatch is available for ad-hoc analysis.
+- Manual Growth Control Center can create a plan, trigger the existing ten-agent Reel producer, or trigger preview-only content generation.
+- Cross-repository dispatch requires `CROSS_REPO_GITHUB_TOKEN` with Actions read/write on only the two target repositories. The secret is optional for plan-only runs.
 
-The workflow currently analyzes committed normalized metrics. A secure Windsor/Meta ingestion connector is a separate integration step; it must use repository secrets and must never log tokens.
+The weekly workflow analyzes the committed normalized dataset. A secure Windsor ingestion connector is a separate integration step; it must use repository secrets and must never log tokens.
+
+## Dashboard
+
+A lightweight static dashboard is available at `docs/index.html`. To publish it with GitHub Pages, open repository Settings → Pages, select `Deploy from a branch`, choose `main` and `/docs`, then save. The dashboard reads `data/analytics/posts.json` directly; it does not need a separate database or API key.
+
+The current normalized import contains 37 recent posts (32 Reels and 5 carousels) from the connected Windsor.ai Instagram account. It is a dated snapshot, not a continuously refreshed feed. Replace it with fresh exports before treating the recommendations as current.
 
 ## Publishing safety
 
@@ -69,15 +79,8 @@ This repository never posts to Instagram. Live publishing stays in the existing 
 
 ## Current baseline
 
-The first baseline was informed by account analytics reviewed on 9 Dec 2026. The available window was limited; it does not represent lifetime performance. Replace normalized data with fresh exports before treating recommendations as current.
+The first baseline was informed by account analytics reviewed on 9 Dec 2026. The available window was limited; it does not represent lifetime performance.
 
 ## Security
 
 See SECURITY.md. Secrets belong in GitHub Actions Secrets, never in source code, commits, issues, or chat.
-
-
-## Dashboard
-
-A lightweight static dashboard is available at `docs/index.html`. To publish it with GitHub Pages, open repository Settings → Pages, select **Deploy from a branch**, choose `main` and `/docs`, then save. The dashboard reads `data/analytics/posts.json` directly; it does not need a separate database or API key.
-
-The current normalized import contains 37 recent posts (32 Reels and 5 carousels) from the connected Windsor.ai Instagram account. It is a dated snapshot, not a continuously refreshed feed. The weekly workflow analyzes the committed dataset; automatic Windsor refresh requires a separately configured credentialed ingestion service.
