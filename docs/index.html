@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data AI Mentor · Growth Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2f;--line:#26334f;--muted:#94a3b8;--text:#eef4ff;--accent:#7dd3fc;--good:#86efac;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#17264a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:26px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:8px 0}p{color:var(--muted);margin:8px 0}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.panel,.kpi{background:linear-gradient(160deg,#17223a,#11192a);border:1px solid var(--line);border-radius:16px;padding:17px}.kpi span{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:27px;margin-top:5px;letter-spacing:-.03em}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}.panel h2{font-size:16px;margin:0 0 14px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}.toolbar button{background:#17233b;color:var(--text);border:1px solid var(--line);padding:8px 13px;border-radius:999px;cursor:pointer}.toolbar button.active{background:#164e63;border-color:#0e7490}.bars{display:grid;gap:12px}.barrow{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr 50px;gap:10px;align-items:center;font-size:12px}.barlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dbeafe}.track{height:9px;background:#26334f;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);border-radius:99px}.postlist{display:grid;gap:9px}.post{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px}.post a{color:var(--text);text-decoration:none;font-weight:650}.post a:hover{color:var(--accent)}.meta{font-size:12px;color:var(--muted)}.tag{font-size:11px;color:var(--accent);border:1px solid #24516a;border-radius:999px;padding:3px 8px;height:max-content}.recommend{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:12px 0}.recommend strong{display:block}.recommend small{color:var(--muted)}.foot{font-size:12px;color:var(--muted);margin-top:18px}.error{color:#fca5a5}.empty{color:var(--muted);padding:14px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.top{display:block}.pill{display:inline-block;margin-top:12px}}@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.barrow{grid-template-columns:100px 1fr 40px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">Data AI Mentor · Growth Engine</div><h1>Growth Intelligence</h1><p>Evidence-led performance review for @dataaimentor. Metrics are imported from the normalized Instagram dataset.</p></div><div class="pill" id="status">Loading analytics…</div></header>
+<section class="grid" id="kpis"></section>
+<div class="toolbar"><button class="active" data-filter="all">All content</button><button data-filter="reel">Reels</button><button data-filter="carousel">Carousels</button><span class="meta" id="count"></span></div>
+<section class="layout">
+<div class="panel"><h2>Top posts by views</h2><div class="bars" id="bars"></div></div>
+<div class="panel"><h2>Growth experiments to test</h2><div id="recommendations"></div></div>
+</section>
+<section class="panel" style="margin-top:14px"><h2>Recent content performance</h2><div class="postlist" id="posts"></div></section>
+<p class="foot" id="footnote">This dashboard describes observed results; it does not infer causation or claim knowledge of Instagram ranking signals.</p>
+</main>
+<script>
+let allPosts=[];let currentFilter='all';
+const fmt=n=>n==null?'—':new Intl.NumberFormat('en-IN',{maximumFractionDigits:1}).format(n);
+const mean=(xs)=>{const a=xs.filter(v=>typeof v==='number'&&Number.isFinite(v));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const median=xs=>{const a=xs.filter(v=>typeof v==='number'&&Number.isFinite(v)).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function visible(){return allPosts.filter(p=>currentFilter==='all'||p.format===currentFilter)}
+function render(){
+ const posts=visible(), views=posts.map(p=>p.views), watch=posts.filter(p=>p.format==='reel').map(p=>p.avg_watch_seconds), skip=posts.filter(p=>p.format==='reel').map(p=>p.skip_rate), saves=posts.map(p=>p.saves);
+ const cards=[['Posts',posts.length],['Average views',fmt(mean(views))],['Median views',fmt(median(views))],['Avg Reel watch',mean(watch)==null?'—':fmt(mean(watch))+'s'],['Avg Reel skip rate',mean(skip)==null?'—':fmt(mean(skip))+'%']];
+ document.getElementById('kpis').innerHTML=cards.map(([k,v])=>'<div class="kpi"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+ document.getElementById('count').textContent=posts.length+' records';
+ const top=[...posts].filter(p=>typeof p.views==='number').sort((a,b)=>b.views-a.views).slice(0,10), max=Math.max(1,...top.map(p=>p.views));
+ document.getElementById('bars').innerHTML=top.length?top.map(p=>'<div class="barrow"><div class="barlabel" title="'+esc(p.topic)+'">'+esc(p.topic||p.post_id)+'</div><div class="track"><div class="fill" style="width:'+Math.max(1,p.views/max*100)+'%"></div></div><strong>'+fmt(p.views)+'</strong></div>').join():'<div class="empty">No view data available.</div>';
+ const avgSkip=mean(skip),avgWatch=mean(watch),avgSaves=mean(saves);
+ const recs=[];
+ if(avgSkip!==null&&avgSkip>=85)recs.push(['High opening drop-off','Test a problem-led opening in the first 1–2 seconds. Compare skip rate and average watch time.']);
+ if(avgWatch!==null&&avgWatch<4)recs.push(['Short watch time','Test one concept per Reel, faster visual progression, and a clear payoff before the CTA.']);
+ if(avgSaves!==null&&avgSaves<3)recs.push(['Save intent','Package practical checklists, code patterns, and decision tables that viewers can reuse.']);
+ if(!recs.length)recs.push(['Run a controlled test','Change one primary variable at a time and compare similar formats and observation windows.']);
+ document.getElementById('recommendations').innerHTML=recs.map(([a,b])=>'<div class="recommend"><strong>'+a+'</strong><small>'+b+'</small></div>').join('');
+ document.getElementById('posts').innerHTML=[...posts].sort((a,b)=>(b.published_at||'').localeCompare(a.published_at||'')).slice(0,20).map(p=>'<div class="post"><div><a href="'+esc(p.permalink||'#')+'" target="_blank" rel="noopener">'+esc(p.topic||p.post_id)+'</a><div class="meta">'+esc((p.published_at||'').replace('T',' ').slice(0,16))+' · '+esc(p.format)+'</div><div class="meta">'+fmt(p.views)+' views · '+fmt(p.reach)+' reach · '+fmt(p.saves)+' saves · '+(p.avg_watch_seconds==null?'—':fmt(p.avg_watch_seconds)+'s watch')+'</div></div><span class="tag">'+esc(p.pillar||p.format)+'</span></div>').join('')||'<div class="empty">No posts match this filter.</div>';
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+fetch('../data/analytics/posts.json').then(r=>{if(!r.ok)throw new Error('Could not load normalized metrics JSON');return r.json()}).then(rows=>{allPosts=rows;document.getElementById('status').textContent='Dataset loaded · '+rows.length+' posts';render();document.getElementById('footnote').textContent='Source: normalized Windsor.ai Instagram export. Metrics with no source value remain absent. Recommendations are hypotheses, not algorithm claims.'}).catch(e=>{document.getElementById('status').textContent='Data unavailable';document.getElementById('status').classList.add('error');document.getElementById('posts').textContent=e.message});
+</script></body></html>
