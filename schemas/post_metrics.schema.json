@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized Instagram post metrics",
+  "type": "object",
+  "required": ["post_id", "published_at", "format"],
+  "properties": {
+    "post_id": {"type": "string", "minLength": 1},
+    "permalink": {"type": ["string", "null"]},
+    "published_at": {"type": "string", "format": "date-time"},
+    "format": {"type": "string", "enum": ["reel", "carousel", "image", "story", "other"]},
+    "topic": {"type": ["string", "null"]},
+    "pillar": {"type": ["string", "null"]},
+    "views": {"type": ["integer", "null"], "minimum": 0},
+    "reach": {"type": ["integer", "null"], "minimum": 0},
+    "likes": {"type": ["integer", "null"], "minimum": 0},
+    "comments": {"type": ["integer", "null"], "minimum": 0},
+    "saves": {"type": ["integer", "null"], "minimum": 0},
+    "shares": {"type": ["integer", "null"], "minimum": 0},
+    "interactions": {"type": ["integer", "null"], "minimum": 0},
+    "avg_watch_seconds": {"type": ["number", "null"], "minimum": 0},
+    "video_duration_seconds": {"type": ["number", "null"], "minimum": 0},
+    "skip_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "source": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
