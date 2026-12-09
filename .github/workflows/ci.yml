@@ -1,0 +1,30 @@
+name: Growth Engine CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Smoke-test sample report
+        run: growth-engine analyze --input examples/sample_metrics.json --out reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-engine-sample-report
+          path: reports/
