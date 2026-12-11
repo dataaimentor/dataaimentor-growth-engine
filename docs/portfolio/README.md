@@ -47,7 +47,7 @@ The 1,857 tracked-file total includes generated output, source assets, archived 
 
 **Data flow:** curriculum + history → next lesson → Gemini structured JSON → slide rendering → commit slides/progress → GitHub Release → external Zapier trigger → Instagram for Business photo publishing.
 
-**Schedule:** `daily-instagram.yml` cron `30 12 * * *` = 18:00 UTC? Correction: 12:30 UTC = 18:00 IST (Asia/Kolkata), followed by a random 0–90 minute delay in the workflow. The README describes 0–90 minutes; `config.json` says 0–150 minutes. Workflow is authoritative for the actual delay.
+**Schedule:** `daily-instagram.yml` cron `30 12 * * *` = 18:00 IST (Asia/Kolkata), followed by a random 0–90 minute delay in the workflow. The README describes 0–90 minutes; `config.json` says 0–150 minutes. Workflow is authoritative for the actual delay.
 
 **Publishing boundary:** Workflow creates a GitHub Release intended to trigger Zapier. Actual Instagram publication must be confirmed in Zapier/Instagram receipts; repository release creation alone is not proof of publication.
 
@@ -312,6 +312,23 @@ Each production repo currently maintains its own topic/curriculum state, history
 **Verified from source:** repository existence, tracked-file counts, committed workflows and cron expressions, checked-in model/config defaults, code paths and README claims.
 
 **Not verified from source:** whether secrets are present/valid, whether GitHub Actions variables are set, whether Zapier Zaps are enabled, which model was actually selected at runtime, whether scheduled workflows are currently enabled, whether Meta accepted a media container, or whether an Instagram post was published. Those require authenticated settings, run logs and delivery IDs/permalinks.
+
+
+## 7. Complete tracked-file inventory
+
+Every tracked path and byte size from the recursive `main` tree is listed in a repository-specific inventory. Binary media and generated artifacts are included by path/size; they were not individually decoded as part of this inventory.
+
+- [instagram_handle](inventory/instagram_handle.md)
+- [instagram-reels-engine](inventory/instagram-reels-engine.md)
+- [guides](inventory/guides.md)
+- [dataaimentor-content-platform](inventory/dataaimentor-content-platform.md)
+- [dataaimentor-media](inventory/dataaimentor-media.md)
+- [dataainews_instagram_handle](inventory/dataainews_instagram_handle.md)
+- [interviewos](inventory/interviewos.md)
+- [dsa-streak](inventory/dsa-streak.md)
+- [dataainews-carousels](inventory/dataainews-carousels.md)
+- [dataainews-instagram-assets](inventory/dataainews-instagram-assets.md)
+- [dataaimentor-growth-engine](inventory/dataaimentor-growth-engine.md)
 
 ## 6. Repository links
 
