@@ -29,9 +29,12 @@ def pages(path):
   if len(a)<100:break
  return out
 def ai(prompt):
- body={"model":MODEL,"messages":[{"role":"system","content":"Act as a senior software architect reverse-engineering a repository. Produce detailed, evidence-grounded Markdown. Explain code, not just README claims. Separate observed facts, inferences and unknowns. Never invent successful tests or working integrations. Do not reproduce secrets."},{"role":"user","content":prompt}],"temperature":0.2}
- req=Request("https://api.openai.com/v1/chat/completions",data=json.dumps(body).encode(),headers={"Authorization":"Bearer "+AI,"Content-Type":"application/json"})
- with urlopen(req,timeout=240) as x:return json.loads(x.read().decode())["choices"][0]["message"]["content"]
+ body={"model":MODEL,"stream":False,"think":False,"messages":[{"role":"system","content":"Act as a senior software architect reverse-engineering a repository. Produce detailed, evidence-grounded Markdown. Explain code, not just README claims. Separate observed facts, inferences and unknowns. Never invent successful tests or working integrations. Do not reproduce secrets."},{"role":"user","content":prompt}],"options":{"temperature":0.2,"num_ctx":32768,"num_predict":8192}}
+ req=Request(OLLAMA+"/api/chat",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"})
+ with urlopen(req,timeout=1800) as x:
+  result=json.loads(x.read().decode())
+  if result.get("error"):raise RuntimeError("Local Ollama inference failed: "+result["error"])
+  return result["message"]["content"]
 def main():
  repos=[r for r in pages(f"/users/{OWNER}/repos?type=owner&sort=updated") if not r.get("fork") and not r.get("archived")]
  OUT.mkdir(parents=True,exist_ok=True)
@@ -69,7 +72,7 @@ def main():
    history=[{"sha":c["sha"],"date":c["commit"]["author"]["date"],"author":c["commit"]["author"]["name"],"message":c["commit"]["message"][:500],"url":c["html_url"]} for c in commits[:100]]
    meta_data={"repo":full,"description":meta.get("description"),"url":meta["html_url"],"branch":branch,"created":meta["created_at"],"last_push":meta["pushed_at"],"language":meta.get("language"),"languages":get(f"{BASE}/repos/{full}/languages"),"topics":meta.get("topics"),"tree_truncated":tree.get("truncated",False),"all_tree_entries":[{"path":x["path"],"type":x["type"],"size":x.get("size",0)} for x in entries],"text_files_analyzed":len(texts),"commits":history,"pull_requests":prdata}
    source="\n".join(texts)
-   if len(source)>260000:source=source[:260000]+"\n[INPUT TRUNCATED: file source exceeds analysis budget.]"
+   if len(source)>80000:source=source[:80000]+"\n[INPUT TRUNCATED: local-model input budget reached; remaining eligible source files were inventoried but not sent to the model.]"
    prompt=("Write comprehensive repository reverse-engineering documentation. Cover purpose/capabilities; architecture and module-by-module responsibilities; end-to-end execution and data flows; a useful file-by-file map for all important source, config, workflow, tests, build and deployment files; configuration/environment variables and defaults; integrations; CI/CD and schedules; tests and validation; security and privacy risks; setup/build/run instructions; operational runbooks; defects, contradictions, empty/stub/dead files; dependencies; important PR and commit evolution; onboarding; and unknowns/evidence gaps. Use exact file paths as evidence. For binaries, document path and size only. Never guess. Explicitly report truncation.\n\nGITHUB METADATA, FULL FILE TREE, RECENT COMMITS AND PR HISTORY:\n"+json.dumps(meta_data,ensure_ascii=False)+"\n\nELIGIBLE TEXT FILE CONTENTS:\n"+source)
    doc=ai(prompt)
    (OUT/(name+".md")).write_text("<!-- Generated automatically by portfolio-documentation workflow. -->\n\n"+doc.strip()+"\n",encoding="utf-8")
