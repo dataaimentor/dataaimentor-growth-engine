@@ -1,0 +1,34 @@
+# File inventory: interviewos
+
+- Default branch: `main`
+- Tree SHA: `e6ecadb22467c87a6014079e9540bc02d1d72e54`
+- Tracked files: 28
+
+- `.github/workflows/ci.yml` — 1044 bytes
+- `README.md` — 3556 bytes
+- `apps/desktop/README.md` — 861 bytes
+- `apps/desktop/src-tauri/Cargo.toml` — 382 bytes
+- `apps/desktop/src-tauri/build.rs` — 34 bytes
+- `apps/desktop/src-tauri/src/main.rs` — 185 bytes
+- `apps/desktop/src-tauri/tauri.conf.json` — 1460 bytes
+- `apps/web/index.html` — 300 bytes
+- `apps/web/package.json` — 466 bytes
+- `apps/web/src/App.tsx` — 13914 bytes
+- `apps/web/src/QuickAssistant.tsx` — 4322 bytes
+- `apps/web/src/main.tsx` — 418 bytes
+- `apps/web/src/style.css` — 10967 bytes
+- `apps/web/src/vite-env.d.ts` — 38 bytes
+- `apps/web/tsconfig.json` — 321 bytes
+- `apps/web/vite.config.ts` — 153 bytes
+- `docs/ARCHITECTURE.md` — 1642 bytes
+- `docs/IMPLEMENTATION_PLAN.md` — 1521 bytes
+- `docs/PRODUCT_SPEC.md` — 4846 bytes
+- `docs/SCREEN_SHARING.md` — 1092 bytes
+- `package.json` — 242 bytes
+- `services/api/.env.example` — 726 bytes
+- `services/api/app/__init__.py` — 0 bytes
+- `services/api/app/main.py` — 12734 bytes
+- `services/api/pytest.ini` — 42 bytes
+- `services/api/requirements-transcription.txt` — 43 bytes
+- `services/api/requirements.txt` — 187 bytes
+- `services/api/tests/test_api.py` — 4628 bytes

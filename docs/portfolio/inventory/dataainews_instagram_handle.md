@@ -1,0 +1,53 @@
+# File inventory: dataainews_instagram_handle
+
+- Default branch: `main`
+- Tree SHA: `226a12798ac9426fdd142668e5c91f38a2f75475`
+- Tracked files: 47
+
+- `.env.example` — 220 bytes
+- `.github/workflows/daily-carousel.yml` — 3534 bytes
+- `.github/workflows/generate-reels.yml` — 4640 bytes
+- `.gitignore` — 4698 bytes
+- `README.md` — 5380 bytes
+- `archive/.gitkeep` — 0 bytes
+- `archive/2026-12-01-heal-a-framework-for-health-equity-assessment-of-machin/captions.ass` — 1514 bytes
+- `archive/2026-12-01-heal-a-framework-for-health-equity-assessment-of-machin/reel.mp4` — 4388176 bytes
+- `archive/2026-12-01-heal-a-framework-for-health-equity-assessment-of-machin/script.txt` — 749 bytes
+- `archive/2026-12-01-heal-a-framework-for-health-equity-assessment-of-machin/sources.json` — 1507 bytes
+- `archive/2026-12-01-heal-a-framework-for-health-equity-assessment-of-machin/visual.png` — 130183 bytes
+- `archive/2026-12-01-heal-a-framework-for-health-equity-assessment-of-machin/voiceover.wav` — 3848444 bytes
+- `archive/2026-12-01-how-standard-bank-group-automates-ai-risk-assessment-fo/captions.ass` — 1508 bytes
+- `archive/2026-12-01-how-standard-bank-group-automates-ai-risk-assessment-fo/reel.mp4` — 3133074 bytes
+- `archive/2026-12-01-how-standard-bank-group-automates-ai-risk-assessment-fo/script.txt` — 643 bytes
+- `archive/2026-12-01-how-standard-bank-group-automates-ai-risk-assessment-fo/sources.json` — 713 bytes
+- `archive/2026-12-01-how-standard-bank-group-automates-ai-risk-assessment-fo/visual.png` — 129625 bytes
+- `archive/2026-12-01-how-standard-bank-group-automates-ai-risk-assessment-fo/voiceover.wav` — 1945244 bytes
+- `archive/2026-12-01-microsoft-and-oracle-bring-agentic-ai-into-flow-of-ente/captions.ass` — 1439 bytes
+- `archive/2026-12-01-microsoft-and-oracle-bring-agentic-ai-into-flow-of-ente/reel.mp4` — 3715128 bytes
+- `archive/2026-12-01-microsoft-and-oracle-bring-agentic-ai-into-flow-of-ente/script.txt` — 674 bytes
+- `archive/2026-12-01-microsoft-and-oracle-bring-agentic-ai-into-flow-of-ente/sources.json` — 745 bytes
+- `archive/2026-12-01-microsoft-and-oracle-bring-agentic-ai-into-flow-of-ente/visual.png` — 136396 bytes
+- `archive/2026-12-01-microsoft-and-oracle-bring-agentic-ai-into-flow-of-ente/voiceover.wav` — 2522444 bytes
+- `assets/data-ai-news-logo.jpeg` — 0 bytes
+- `config/brand.yaml` — 176 bytes
+- `config/sources.yaml` — 556 bytes
+- `config/topics.yaml` — 163 bytes
+- `docs/GITHUB_CAROUSEL_ASSET_PUBLISHING.md` — 2151 bytes
+- `docs/PRESENTER_LIPSYNC.md` — 3659 bytes
+- `docs/carousel-zapier-setup.md` — 0 bytes
+- `docs/daily-carousel-README.md` — 0 bytes
+- `requirements.txt` — 131 bytes
+- `scripts/run_pipeline.py` — 3614 bytes
+- `src/__init__.py` — 0 bytes
+- `src/caption_generator.py` — 1537 bytes
+- `src/carousel_pipeline.py` — 0 bytes
+- `src/design_system.py` — 0 bytes
+- `src/news_fetcher.py` — 849 bytes
+- `src/news_ranker.py` — 609 bytes
+- `src/reel_renderer.py` — 8463 bytes
+- `src/render_carousel.py` — 0 bytes
+- `src/review_agent.py` — 7733 bytes
+- `src/script_generator.py` — 1987 bytes
+- `src/video_renderer.py` — 0 bytes
+- `src/voice_generator.py` — 796 bytes
+- `tests/test_carousel_pipeline.py` — 0 bytes

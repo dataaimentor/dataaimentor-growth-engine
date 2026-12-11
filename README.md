@@ -84,3 +84,8 @@ The first baseline was informed by account analytics reviewed on 9 Dec 2026. The
 ## Security
 
 See SECURITY.md. Secrets belong in GitHub Actions Secrets, never in source code, commits, issues, or chat.
+
+
+## GitHub portfolio documentation
+
+A repository-by-repository technical reference and complete tracked-file inventory for all 11 `dataaimentor` repositories is maintained in [`docs/portfolio/README.md`](docs/portfolio/README.md). The audit documents architecture, models, data flow, schedules, publishing boundaries, known configuration conflicts, and follow-up priorities.
