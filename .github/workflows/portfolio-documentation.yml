@@ -19,9 +19,9 @@ jobs:
           python-version: "3.12"
       - name: Analyze account repositories and generate docs
         env:
-          GH_PORTFOLIO_TOKEN: \${{ secrets.GH_PORTFOLIO_TOKEN }}
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: \${{ vars.OPENAI_MODEL || 'gpt-6' }}
+          GH_PORTFOLIO_TOKEN: ${{ secrets.GH_PORTFOLIO_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6' }}
           GITHUB_OWNER: dataaimentor
         run: python scripts/portfolio_documentation.py
       - name: Commit generated documentation
