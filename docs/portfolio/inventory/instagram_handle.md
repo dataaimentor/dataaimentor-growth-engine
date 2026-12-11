@@ -1,0 +1,56 @@
+# File inventory: instagram_handle
+
+- Default branch: `main`
+- Tree SHA: `7ac135335108f610559166c5cb3be560528137f3`
+- Truncated: `false`
+- Tracked files: 49
+
+- `.github/workflows/daily-instagram.yml` — 1821 bytes
+- `.gitignore` — 60 bytes
+- `README.md` — 2008 bytes
+- `cloud/generate_post.py` — 31343 bytes
+- `cloud/requirements.txt` — 15 bytes
+- `config.json` — 2103 bytes
+- `curriculum.json` — 5502 bytes
+- `history.json` — 5668 bytes
+- `latest_post.json` — 2923 bytes
+- `placeholder.txt` — 11 bytes
+- `render_slides.ps1` — 13393 bytes
+- `render_slides.py` — 1119 bytes
+- `slides/2026-11-27-mcp-tools/slide-1.png` — 171824 bytes
+- `slides/2026-11-27-mcp-tools/slide-2.png` — 162758 bytes
+- `slides/2026-11-27-mcp-tools/slide-3.png` — 161458 bytes
+- `slides/2026-11-27-mcp-tools/slide-4.png` — 171066 bytes
+- `slides/2026-11-27-mcp-tools/spec.json` — 2230 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-1.png` — 66870 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-2.png` — 82958 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-3.png` — 83852 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-4.png` — 94766 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-5.png` — 97793 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-6.png` — 73993 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/slide-7.png` — 90515 bytes
+- `slides/2026-11-27-w1-d1-what-data-engineering-really-does/spec.json` — 6381 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-1.png` — 74410 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-2.png` — 65489 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-3.png` — 75968 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-4.png` — 63896 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-5.png` — 85152 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-6.png` — 61312 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/slide-7.png` — 77440 bytes
+- `slides/2026-11-28-w1-d2-batch-vs-streaming-pipelines/spec.json` — 5760 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-1.png` — 68960 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-2.png` — 56824 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-3.png` — 68039 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-4.png` — 53137 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-5.png` — 91898 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-6.png` — 48158 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/slide-7.png` — 81892 bytes
+- `slides/2026-11-29-w1-d3-etl-vs-elt-explained/spec.json` — 5365 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-1.png` — 77576 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-2.png` — 63050 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-3.png` — 70400 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-4.png` — 50831 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-5.png` — 83675 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-6.png` — 52399 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/slide-7.png` — 75252 bytes
+- `slides/2026-11-30-w1-d4-idempotency-safe-backfills/spec.json` — 5349 bytes
