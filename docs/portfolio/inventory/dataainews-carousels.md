@@ -1,0 +1,44 @@
+# File inventory: dataainews-carousels
+
+- Default branch: `main`
+- Tree SHA: `22422f1442d772c5e32d751f96f6dbebdbf16619`
+- Tracked files: 38
+
+- `2026-12-09/01-cover.jpg` — 197037 bytes
+- `2026-12-09/02-agent-read-layer.jpg` — 216187 bytes
+- `2026-12-09/03-greenlight.jpg` — 190344 bytes
+- `2026-12-09/04-ergo.jpg` — 208795 bytes
+- `2026-12-09/05-trainium4-rubin.jpg` — 212632 bytes
+- `2026-12-09/06-cognition.jpg` — 233580 bytes
+- `2026-12-09/07-baseten.jpg` — 196520 bytes
+- `2026-12-09/08-f5-zenity.jpg` — 173743 bytes
+- `2026-12-09/09-nvidia-spacex.jpg` — 214700 bytes
+- `2026-12-09/10-cta.jpg` — 157420 bytes
+- `2026-12-09/caption.txt` — 1915 bytes
+- `2026-12-09/metadata.json` — 3310 bytes
+- `2026-12-10/01-cover.jpg` — 435381 bytes
+- `2026-12-10/02-gemini-minis.jpg` — 479172 bytes
+- `2026-12-10/03-minimax-m4.jpg` — 556422 bytes
+- `2026-12-10/04-cas-breach.jpg` — 552081 bytes
+- `2026-12-10/05-gemini-coding.jpg` — 542322 bytes
+- `2026-12-10/06-broadcom.jpg` — 559759 bytes
+- `2026-12-10/07-openai-safety.jpg` — 536233 bytes
+- `2026-12-10/08-uk-cma-meta.jpg` — 565268 bytes
+- `2026-12-10/09-amca-funding.jpg` — 536899 bytes
+- `2026-12-10/10-cta.jpg` — 351117 bytes
+- `2026-12-10/caption.txt` — 1907 bytes
+- `2026-12-10/metadata.json` — 3774 bytes
+- `2026-12-11/01-cover.jpg` — 493766 bytes
+- `2026-12-11/02-claude-duet.jpg` — 384904 bytes
+- `2026-12-11/03-pretraining-misalign.jpg` — 416213 bytes
+- `2026-12-11/04-databricks-genie.jpg` — 431378 bytes
+- `2026-12-11/05-proton-lumo.jpg` — 405923 bytes
+- `2026-12-11/06-nvidia-10q.jpg` — 466196 bytes
+- `2026-12-11/07-exa-500m.jpg` — 397085 bytes
+- `2026-12-11/08-alphafold-kinome.jpg` — 440607 bytes
+- `2026-12-11/09-uk-weights-ruling.jpg` — 410359 bytes
+- `2026-12-11/10-cta.jpg` — 390208 bytes
+- `2026-12-11/caption.txt` — 2140 bytes
+- `2026-12-11/metadata.json` — 4332 bytes
+- `README.md` — 22 bytes
+- `brand/logo.png` — 1608824 bytes
