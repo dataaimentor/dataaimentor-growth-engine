@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "timezone": "Asia/Kolkata",
+  "account": "dataaimentor",
+  "window": {
+    "start_date": "2026-12-12",
+    "end_date": "2027-01-01",
+    "goal_followers": 5000,
+    "reference_followers": 43,
+    "reference_date": "2026-12-11",
+    "goal_type": "stretch"
+  },
+  "policy": {
+    "unique_slot_per_account": true,
+    "require_content_id": true,
+    "require_verified_media_id_before_delivery_success": true,
+    "require_source_and_qa_pass": true,
+    "block_near_duplicate_topic_or_hook_within_hours": 24,
+    "minimum_comparable_posts_per_experiment_arm": 3,
+    "stale_analytics_must_be_flagged": true,
+    "no_automatic_live_publish_from_growth_engine": true
+  },
+  "repositories": {
+    "dataaimentor/guides": {
+      "role": "canonical_educational_reel_factory_and_primary_publisher",
+      "capabilities_preserved": ["agentic_planning", "hook_bandit", "rendering", "video_qa", "buffer", "release_zapier_publisher"]
+    },
+    "dataaimentor/dataaimentor-content-platform": {
+      "role": "research_carousel_pdf_and_specialist_asset_factory",
+      "capabilities_preserved": ["research", "reels", "carousels", "pdf_guides", "technical_qa", "content_registry", "meta_publisher"]
+    },
+    "dataaimentor/instagram-reels-engine": {
+      "role": "animated_motion_graphic_renderer_and_creative_experiment",
+      "capabilities_preserved": ["storyboard", "motion_rendering", "voiceover", "release_zapier_publisher", "optional_graph_publisher"]
+    },
+    "dataaimentor/dataaimentor-growth-engine": {
+      "role": "analytics_experiment_and_coordination_control_plane",
+      "publishes": false
+    }
+  },
+  "current_schedule_observed_ist": [
+    {"repository": "dataaimentor/instagram-reels-engine", "workflow": "daily-reels.yml", "time": "07:00", "content": "animated_reel", "delivery": "release_to_zapier_or_optional_graph"},
+    {"repository": "dataaimentor/dataaimentor-content-platform", "workflow": "daily_reels.yml", "time": "08:00", "content": "standard_reel", "delivery": "immediate_meta_or_zapier"},
+    {"repository": "dataaimentor/dataaimentor-content-platform", "workflow": "daily_carousels.yml", "time": "13:00", "content": "carousel", "delivery": "immediate_meta_or_zapier"},
+    {"repository": "dataaimentor/guides", "workflow": "publish.yml", "time": "14:30", "content": "agentic_educational_reel", "delivery": "release_to_zapier"},
+    {"repository": "dataaimentor/dataaimentor-content-platform", "workflow": "daily_deep_reels.yml", "time": "19:00", "content": "deep_reel_plus_pdf", "delivery": "immediate_meta_or_zapier"},
+    {"repository": "dataaimentor/guides", "workflow": "publish.yml", "time": "19:30", "content": "agentic_educational_reel", "delivery": "release_to_zapier"}
+  ],
+  "schedule_status": "observed_not_yet_coordinated",
+  "note": "This manifest records the audited live schedule. Do not assume these are approved future slots until publisher inventory, delivery receipts and cross-repo idempotency are verified."
+}
