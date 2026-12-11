@@ -80,6 +80,26 @@ Track by account and post:
 - Animated Reels engine publishes via Release→Zapier and may optionally publish directly; verify only one path is enabled.
 - Historical Actions success is not equivalent to Instagram delivery confirmation.
 
+
+## Fresh baseline read (12 Dec 2026)
+
+Windsor.ai returned 50 posts for the connected `@dataaimentor` account over the last 30 days: 44 Reels and 6 carousels. The current follower field returned **43 followers** (dated 11 Dec 2026).
+
+Across the 44 Reels in this pull:
+- Mean reach: **112**; mean views: **133**.
+- Mean average watch time: **2.61 seconds**.
+- Mean skip rate: **89.4%**.
+- Mean saves + shares per reach: **2.16%**.
+
+Examples with relatively strong save/share rates in this sample:
+- “Comment ROADMAP” Apache Airflow PDF Reel: 3 saves / 45 reach (6.7%).
+- “Comment ROADMAP” Spark/PySpark PDF Reel: 5 saves + shares / 101 reach (5.0%).
+- “How LLMs Output Clean JSON”: 5 saves + shares / 109 reach (4.6%); 8.64s average watch time.
+- “Polling APIs vs Webhooks for AI”: 6 saves + shares / 131 reach (4.6%).
+- “Raw CSV dumps crash pipelines”: 11 saves + shares / 253 reach (4.3%); 3.82s average watch time.
+
+These are directional examples, not statistically proven winners. The striking signal is weak early retention (high skip rate) alongside some save intent. The first sprint experiment should therefore improve the opening 1–3 seconds without sacrificing concrete utility: show the production failure/result first, state the audience problem immediately, then explain. Keep the PDF/roadmap CTA as one test arm, not the default for every Reel. Do not infer causal lift from the small sample.
+
 ## Guardrails
 
 This is an aggressive organic-growth sprint. Do not buy followers, automate likes/follows/comments, scrape private data, mislead viewers, or make unsupported claims. Paid promotion, if considered, requires a separate budget and explicit approval. No credentials or secret values belong in this repo.
