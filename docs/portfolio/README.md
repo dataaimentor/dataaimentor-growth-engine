@@ -223,7 +223,7 @@ The Git repository is empty (no commit/tree or tracked files). There is no READM
 - Growth Control Center: manual dispatch with plan, Guides production, or content-platform preview actions.
 - CI: pushes and pull requests.
 
-**Data caveat:** README describes a 37-post normalized snapshot; prior imported analytics state and recent audit notes refer to a 50-post import. Verify current `data/analytics/posts.json` count and README before quoting metrics. Dataset is a snapshot, not a continuously refreshed Windsor feed.
+**Data caveat:** README describes a 37-post normalized snapshot, but the current `data/analytics/posts.json` contains 50 post records. The README is stale and should be updated. Dataset is a snapshot, not a continuously refreshed Windsor feed.
 
 **Safety:** No Instagram publisher here. Cross-repo dispatch requires a narrowly scoped `CROSS_REPO_GITHUB_TOKEN`. The slot registry is a policy artifact unless every production workflow consults/enforces it.
 
