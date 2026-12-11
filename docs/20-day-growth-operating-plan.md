@@ -3,7 +3,7 @@
 **Window:** 12 Dec 2026–1 Jan 2027 (IST)  
 **Stretch target:** 5,000 followers for @dataaimentor.  
 **Starting reference:** 43 followers on 11 Dec 2026.  
-**Required net adds:** 4,957 (about 248/day). The target requires roughly 26.5% compounded daily growth from the reference baseline; it is an extreme stretch, not a forecast.
+**Required net adds:** 4,957 (about 248/day). The target requires roughly 26.8% compounded daily growth from the reference baseline; it is an extreme stretch, not a forecast.
 
 ## System ownership (preserve all repositories)
 
