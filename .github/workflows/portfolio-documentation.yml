@@ -1,0 +1,37 @@
+name: Twice-weekly portfolio documentation
+on:
+  schedule:
+    - cron: "30 3 * * 2,5" # 09:00 IST Tuesday and Friday
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-documentation
+  cancel-in-progress: false
+jobs:
+  document:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analyze account repositories and generate docs
+        env:
+          GH_PORTFOLIO_TOKEN: \${{ secrets.GH_PORTFOLIO_TOKEN }}
+          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: \${{ vars.OPENAI_MODEL || 'gpt-6' }}
+          GITHUB_OWNER: dataaimentor
+        run: python scripts/portfolio_documentation.py
+      - name: Commit generated documentation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/portfolio
+          if git diff --cached --quiet; then
+            echo "No documentation changes."
+          else
+            git commit -m "docs(portfolio): refresh account-wide repository documentation"
+            git push
+          fi
