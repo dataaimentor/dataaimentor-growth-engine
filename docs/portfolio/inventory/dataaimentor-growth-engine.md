@@ -1,0 +1,31 @@
+# File inventory: dataaimentor-growth-engine
+
+- Default branch: `main`
+- Tree SHA: `7d719a9b0bc4d0b740aa0965281262c4ed2c8fe7`
+- Truncated: `false`
+- Tracked files: 24
+
+- `.github/workflows/ci.yml` — 682 bytes
+- `.github/workflows/growth-control.yml` — 2142 bytes
+- `.github/workflows/weekly-growth-review.yml` — 830 bytes
+- `.gitignore` — 96 bytes
+- `README.md` — 5107 bytes
+- `SECURITY.md` — 587 bytes
+- `config/publishing-slot-registry.json` — 2973 bytes
+- `data/analytics/posts.json` — 24523 bytes
+- `docs/20-day-growth-operating-plan.md` — 8106 bytes
+- `docs/DECEMBER_GROWTH_SPRINT.md` — 8835 bytes
+- `docs/INTEGRATIONS.md` — 1261 bytes
+- `docs/OPERATING_MODEL.md` — 1754 bytes
+- `docs/ORCHESTRATION.md` — 2889 bytes
+- `docs/index.html` — 8489 bytes
+- `examples/sample_metrics.json` — 1547 bytes
+- `pyproject.toml` — 515 bytes
+- `schemas/post_metrics.schema.json` — 1260 bytes
+- `src/growth_engine/__init__.py` — 58 bytes
+- `src/growth_engine/analytics.py` — 5571 bytes
+- `src/growth_engine/cli.py` — 2884 bytes
+- `src/growth_engine/orchestrator.py` — 5648 bytes
+- `src/growth_engine/report.py` — 2562 bytes
+- `tests/test_analytics.py` — 917 bytes
+- `tests/test_orchestrator.py` — 2615 bytes
