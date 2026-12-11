@@ -78,7 +78,7 @@ def main():
   except Exception as e:
    failures.append(full+": "+repr(e));idx.append(f"| {name} | {branch} | {r.get('language') or '—'} | — | FAILED |");print("ERROR "+full+": "+repr(e),file=sys.stderr,flush=True)
  idx += ["","## Audit methodology and limits","","- Complete Git tree paths are inventoried, including binary assets. Eligible text files are analyzed; generated/vendor directories and large files are excluded from model input.","- Recent branch commits and PR metadata, changed-file lists and PR commits are collected (up to 100 each).","- Secret-like values are redacted before model analysis. Secret files are excluded. Binary assets are inventoried, not reverse-engineered.","- This audit cannot prove external credentials, third-party integrations, or production publishing succeeded.","- Failed scans are shown explicitly. Review the latest audit status for failures.",""]
- Path("docs/portfolio/README.md").write_text("\n".join(idx),encoding="utf-8")
+ Path("docs/portfolio/INDEX.md").write_text("\n".join(idx),encoding="utf-8")
  status="# Latest portfolio audit\n\nGenerated: "+datetime.now(timezone.utc).isoformat()+f"\n\nRepositories discovered: {len(repos)}\n\nSuccessful: {len(repos)-len(failures)}\n\n"
  status+=("## Failures\n\n"+"\n".join("- "+x for x in failures) if failures else "All repositories scanned successfully.")+"\n"
  Path("docs/portfolio/LAST_AUDIT.md").write_text(status,encoding="utf-8")
