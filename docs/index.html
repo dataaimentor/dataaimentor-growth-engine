@@ -27,7 +27,7 @@ main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
 let allPosts=[];let currentFilter='all';
 const fmt=n=>n==null?'—':new Intl.NumberFormat('en-IN',{maximumFractionDigits:1}).format(n);
 const mean=(xs)=>{const a=xs.filter(v=>typeof v==='number'&&Number.isFinite(v));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
-const median=xs=>{const a=xs.filter(v=>typeof v==='number'&&Number.isFinite(v)).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null};
+const median=xs=>{const a=xs.filter(v=>typeof v==='number'&&Number.isFinite(v)).sort((x,y)=>x-y);if(!a.length)return null;const mid=Math.floor(a.length/2);return a.length%2?a[mid]:(a[mid-1]+a[mid])/2};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function visible(){return allPosts.filter(p=>currentFilter==='all'||p.format===currentFilter)}
 function render(){
