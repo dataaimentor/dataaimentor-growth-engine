@@ -51,6 +51,9 @@ def render_markdown(report: dict) -> str:
     for key, label in labels.items():
         value = a["averages"].get(key)
         lines.append(f"| {label} | {value if value is not None else 'N/A'} |")
+    for key, label in (("views", "Median views"), ("reach", "Median reach")):
+        value = a.get("medians", {}).get(key)
+        lines.append(f"| {label} | {value if value is not None else 'N/A'} |")
     lines += ["", "## Highest-viewed posts", ""]
     for post in a["top_posts"]:
         lines.append(f"- **{post.get('topic') or post['post_id']}** — {post.get('views', 'N/A')} views; {post.get('permalink') or 'No permalink'}")
