@@ -30,10 +30,12 @@ def analyze_posts(posts: list[dict[str, Any]]) -> dict[str, Any]:
     enriched = [enrich_post(p) for p in posts]
     metric_keys = ("views", "reach", "likes", "comments", "saves", "shares", "avg_watch_seconds", "skip_rate", "engagement_rate_by_reach")
     averages: dict[str, float | None] = {}
+    medians: dict[str, float | None] = {}
     for key in metric_keys:
         values = [_number(p, key) for p in enriched]
         clean = [v for v in values if v is not None]
         averages[key] = round(sum(clean) / len(clean), 2) if clean else None
+        medians[key] = round(float(median(clean)), 2) if clean else None
 
     by_format: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for post in enriched:
@@ -62,6 +64,7 @@ def analyze_posts(posts: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "post_count": len(enriched),
         "averages": averages,
+        "medians": medians,
         "by_format": format_summary,
         "top_posts": [_compact(p) for p in top_posts],
         "weak_retention_posts": [_compact(p) for p in weak_retention],
