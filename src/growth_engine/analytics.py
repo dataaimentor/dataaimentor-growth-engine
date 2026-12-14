@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from statistics import median
 from typing import Any
@@ -7,13 +8,16 @@ from typing import Any
 
 def _number(row: dict[str, Any], key: str) -> float | None:
     value = row.get(key)
-    return float(value) if isinstance(value, (int, float)) else None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    number = float(value)
+    return number if math.isfinite(number) else None
 
 
 def enrich_post(row: dict[str, Any]) -> dict[str, Any]:
     item = dict(row)
     counts = [item.get(k) for k in ("likes", "comments", "saves", "shares")]
-    if item.get("interactions") is None and all(isinstance(v, (int, float)) for v in counts):
+    if item.get("interactions") is None and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in counts):
         item["interactions"] = sum(counts)
     reach = _number(item, "reach")
     interactions = _number(item, "interactions")
@@ -34,6 +38,11 @@ def analyze_posts(posts: list[dict[str, Any]]) -> dict[str, Any]:
         values = [_number(p, key) for p in enriched]
         clean = [v for v in values if v is not None]
         averages[key] = round(sum(clean) / len(clean), 2) if clean else None
+    medians: dict[str, float | None] = {}
+    for key in metric_keys:
+        values = [_number(p, key) for p in enriched]
+        clean = [v for v in values if v is not None]
+        medians[key] = round(float(median(clean)), 2) if clean else None
 
     by_format: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for post in enriched:
@@ -62,6 +71,7 @@ def analyze_posts(posts: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "post_count": len(enriched),
         "averages": averages,
+        "medians": medians,
         "by_format": format_summary,
         "top_posts": [_compact(p) for p in top_posts],
         "weak_retention_posts": [_compact(p) for p in weak_retention],
